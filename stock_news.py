@@ -35,6 +35,7 @@ def fetch_stock_news(ticker, months=3):
             title = content.get('title', '')
             publisher = content.get('provider', {}).get('displayName', '')
             url = content.get('canonicalUrl', {}).get('url', content.get('url', ''))
+            summary = content.get('summary', '')
             pub_date = content.get('pubDate', '')
             try:
                 pub_time = datetime.fromisoformat(pub_date.replace('Z', '+00:00')).replace(tzinfo=None)
@@ -44,6 +45,7 @@ def fetch_stock_news(ticker, months=3):
             title = item.get('title', '')
             publisher = item.get('publisher', '')
             url = item.get('link', '')
+            summary = item.get('summary', '')
             pub_time = datetime.fromtimestamp(item.get('providerPublishTime', 0))
 
         if pub_time >= cutoff:
@@ -51,7 +53,8 @@ def fetch_stock_news(ticker, months=3):
                 'date': pub_time.strftime('%Y-%m-%d %H:%M'),
                 'title': title,
                 'publisher': publisher,
-                'url': url
+                'url': url,
+                'summary': summary
             })
 
     df = pd.DataFrame(articles)

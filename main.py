@@ -8,7 +8,7 @@ from backtest import run_backtest_pro
 from stock_news import fetch_stock_news
 
 
-ticker = 'aapl'
+ticker = 'msft'
 df = yf.download(ticker, period='5y', interval='1d', auto_adjust=True)
 
 if isinstance(df.columns, pd.MultiIndex):
